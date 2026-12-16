@@ -1,0 +1,38 @@
+/* Hallmark: existing portfolio, a single navigation action. */
+:root {
+  --hero-cta-bg: #352c6b;
+  --hero-cta-text: #f1eee8;
+  --hero-cta-hover: #423683;
+  --hero-cta-shape: polygon(8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px),0 8px,8px 8px);
+}
+#hero .portfolio-hero-cta {
+  position: absolute;
+  z-index: 4;
+  inset-inline-start: 50%;
+  inset-block-end: 48px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 32px;
+  white-space: nowrap;
+  isolation: isolate;
+  color: var(--hero-cta-text);
+  font: 650 clamp(15px, 1.45vw, 21px)/24px var(--sans);
+  text-align: center;
+}
+#hero .portfolio-hero-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--hero-cta-bg);
+  clip-path: var(--hero-cta-shape);
+}
+#hero .portfolio-hero-cta:hover::before,
+#hero .portfolio-hero-cta:active::before { background: var(--hero-cta-hover); }
+#hero .portfolio-hero-cta:focus-visible { outline: 2px solid var(--hero-cta-text); outline-offset: 4px; }
+@media (max-width: 680px) {
+  #hero .portfolio-hero-cta { inset-block-end: 72px; }
+  #hero .hero-art { bottom: 144px; }
+}

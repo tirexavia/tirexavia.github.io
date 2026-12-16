@@ -752,9 +752,10 @@ body.dirmode #dnav{mix-blend-mode:normal}
 #caseView .graphic-study .ch{padding:64px 0;border-bottom:1px solid var(--line)}
 #caseView .graphic-study .ch:last-child{border-bottom:0;padding-bottom:0}
 .graphic-study .big{margin-bottom:0;max-width:38ch}
-.graphic-study .study-copy{font-size:clamp(16px,1.35vw,20px);line-height:1.55;max-width:60ch;margin:0 0 24px}
+#caseView .graphic-study .chn{font-size:clamp(24px,2.25vw,32px)}
+.graphic-study .study-copy{font-size:clamp(16px,1.35vw,20px);line-height:1.55;max-width:60ch;margin:0 0 24px;color:var(--cream);opacity:.78}
 .graphic-study .study-media + .study-media{margin-top:48px}
-.graphic-study .study-media h3{font-size:clamp(20px,2vw,28px);line-height:1.2;font-weight:700;margin:0 0 12px}
+.graphic-study .study-media h3{font-size:clamp(18px,1.65vw,23px);line-height:1.25;font-weight:600;margin:0 0 12px}
 .graphic-study .study-grid{display:grid;gap:24px;align-items:start}
 .graphic-study .study-lightboxes{grid-template-columns:minmax(0,1489fr) minmax(0,2956fr)}
 .catalog-motion video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--bg2);clip-path:var(--st8)}
@@ -772,7 +773,16 @@ body.dirmode #dnav{mix-blend-mode:normal}
   .graphic-study .study-media + .study-media{margin-top:40px}
 }
 </style>
-</head>
+<link rel="stylesheet" href="w/portfolio-hero-cta.css">
+<style>
+.deka-case-cover img,.deka-case-screens img,.deka-case-collection img{display:block;max-width:100%;height:auto}
+.deka-case-screens{margin-top:32px}.deka-case-screens summary{padding:16px 0;font-weight:600}
+.deka-case-screens summary:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
+.deka-case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.deka-case-grid figure,.deka-case-collection{margin:0}.deka-case-collection{margin-top:40px}
+.deka-case-grid figcaption{margin-top:8px;color:var(--cream);opacity:.78}
+@media(max-width:680px){.deka-case-grid{grid-template-columns:1fr}}
+</style></head>
 <body>
 <div id="pre" aria-hidden="true">
   <div class="m">tirexavia</div>
@@ -796,6 +806,7 @@ body.dirmode #dnav{mix-blend-mode:normal}
     <div class="center">
       <div class="namewrap"><h1 class="bubble" aria-label="tirexavia"></h1></div>
     </div>
+    <a class="portfolio-hero-cta" href="#works" data-i18n="hero.work">Смотреть работы</a>
   </section>
 
   <section id="manifest" class="sec">
@@ -914,7 +925,7 @@ const CASES = [
    videos:['Бургеры, хот-доги и комбо', 'Пицца, закуски и напитки'],
    result:'Подготовила два лайтбокса, печатное меню и два ролика. На лайтбоксах видны главные предложения и цены, печатное меню помогает сравнить позиции, а на экранах по очереди показываются категории.'
   }},
- {id:'deka', d:'web', y:2026, t:'ДЕКА', spec:'Веб · интернет-магазин', sub:'Интернет-магазин редких и лимитированных пластинок.', cover:W + 'deka/preview.webp', kind:'deka',
+ {id:'deka', d:'web', y:2026, t:'ДЕКА', spec:'Веб · интернет-магазин', sub:'Интернет-магазин редких и лимитированных пластинок.', cover:W + 'cases/vinyl/home.svg', kind:'deka',
   facts:[['Проект', 'Интернет-магазин винила ДЕКА'], ['Роль', 'UX/UI, айдентика, дизайн-система'], ['Инструменты', 'Figma'], ['Объём', '21 экран и дизайн-система']]},
  {id:'aura', d:'web', y:2026, t:'AURA Residence', spec:'Веб · лендинг', cover:W + 'aura/a0.webp', kind:'case',
   sub:'Лендинг жилого комплекса.',
@@ -956,7 +967,7 @@ const CASES = [
   media:[1, 2, 3, 4, 5, 6].map(i => ({img:W + `moko/m${i}.webp`}))},
  {id:'iso', d:'3d', y:'', t:'Isometric Composition', spec:'3D', cover:W + '3d/iso.webp', kind:'gallery',
   media:[{img:W + '3d/iso.webp'}]},
- ...[['ribbons', 'Ленты'], ['balance', 'Равновесие'], ['pulse', 'Пульс'], ['suprematism', 'Супрематизм'], ['music', 'Как мир слушает музыку']].map(([k, t]) =>
+ ...[['pulse', 'Пульс'], ['music', 'Как мир слушает музыку']].map(([k, t]) =>
   ({id:k, d:'anim', y:'', t, spec:'Анимация', cover:W + `anim/${k}.webp`, video:W + `anim/${k}.mp4`, kind:'gallery',
     media:[{video:W + `anim/${k}.mp4`, img:W + `anim/${k}.webp`}]})),
 ];
@@ -1043,7 +1054,7 @@ const poster = c => { const w = W8(c); const t = w.t.toUpperCase();
 
 const T = {
  ru:{
-  pre:'загрузка', 'hero.tl':'портфолио / 2026', 'hero.sub':'веб- и графический дизайнер · 3D · моушн', 'hero.br':'листай',
+  pre:'загрузка', 'hero.tl':'портфолио / 2026', 'hero.sub':'веб- и графический дизайнер · 3D · моушн', 'hero.br':'листай', 'hero.work':'Смотреть работы',
   phrases:['Я делаю ^yсайты и ^gграфику, которые хочется рассматривать',
            'Когда макету не хватает жизни, добавляю ^oобъём и ^vдвижение',
            '^gГрафический ^gдизайн - моя база, остальное - то, куда она ^yвыросла'],
@@ -1066,7 +1077,7 @@ const T = {
   frames:['эскиз','версия 1','финал'],
  },
  en:{
-  pre:'loading', 'hero.tl':'portfolio / 2026', 'hero.sub':'web & graphic designer · 3D · motion', 'hero.br':'scroll',
+  pre:'loading', 'hero.tl':'portfolio / 2026', 'hero.sub':'web & graphic designer · 3D · motion', 'hero.br':'scroll', 'hero.work':'Explore my work',
   phrases:['I make ^ywebsites and ^ggraphics you want to look at twice',
            'When a layout lacks life, I add ^odepth and ^vmotion',
            '^gGraphic ^gdesign is my foundation; everything else is where it ^ygrew'],
@@ -1134,8 +1145,8 @@ function applyLang(l) {
   $('#bar .work-nav').textContent = lib('title');
   fillCapsules(); showPhrase(Math.max(0, phIdx), true); textCases(); buildSkills();
   if (caseOpen) {
-    const scroll = CV.scrollTop, screen = $('#dk-screen-select', CV)?.value;
-    renderCase(caseOpen, caseOrigin, screen);
+    const scroll = CV.scrollTop;
+    renderCase(caseOpen, caseOrigin);
     CV.scrollTop = scroll;
     markChapter();
   }
@@ -1455,7 +1466,7 @@ function renderEditorial(c) {
     ${section(2, `<p class="big">${story.result}</p>`)}
   </div>`;
 }
-function renderCase(c, from = 'works', screen = 'home') {
+function renderCase(c, from = 'works') {
   caseOpen = c;
   caseOrigin = from;
   if (c.kind === 'dir') { renderDir(c); return; }
@@ -1501,7 +1512,6 @@ function renderCase(c, from = 'works', screen = 'home') {
   </div>`;
   $('#caseDeco .wm').textContent = c.t.toUpperCase(); $('#caseDeco').style.setProperty('--dc', dir(c.d).c);
   if (c.id === 'iso') show3D();
-  if (c.kind === 'deka') dkGo(screen);
 }
 function flip(d, label, mid, done) {
   const p = $('#flip .p');
@@ -2198,10 +2208,10 @@ const catalogText = {
 const catalogFilters = ['all', 'web', 'graphic', 'anim', '3d'];
 const catalogHash = key => key === 'all' ? 'works' : 'dir-' + key;
 const lib = key => catalogText[lang][key];
-const catalogOrder = ['deka', 'hotishka', 'moko', 'ribbons', 'aura', 'horo', 'iso', 'balance', 'pulse', 'suprematism', 'music'];
+const catalogOrder = ['deka', 'hotishka', 'moko', 'aura', 'horo', 'iso', 'pulse', 'music'];
 const catalogMeta = {
   hotishka:{tags:['graphic','anim'], sub:['Меню, лайтбоксы и моушн для кафе','Menu, lightboxes and motion for a café']},
-  deka:{cover:'deka/preview.webp', tags:['web'], sub:['Интернет-магазин винила','Vinyl record shop']},
+  deka:{cover:'cases/vinyl/home.svg', tags:['web'], sub:['Интернет-магазин винила','Vinyl record shop']},
   moko:{cover:'moko/m2.webp', sub:['Айдентика кофейни','Coffee shop identity']},
   horo:{sub:['Раздел мобильного приложения для жителей','A feature in the residents’ mobile app']},
   iso:{sub:['Изометрическая 3D-сцена','Isometric 3D scene']},
@@ -2217,6 +2227,7 @@ function renderDir(page) {
   const cards = catalogOrder.map(id => CASES.find(project => project.id === id))
     .filter(project => page.d === 'all' || (catalogMeta[project.id]?.filters || [project.d]).includes(page.d));
   const cover = (project, meta, index) => {
+    if (project.id === 'deka') return `<span class="catalog-cover deka"><img src="w/cases/vinyl/home.svg" alt="" decoding="async" width="1440" height="922"></span>`;
     return project.id === 'horo' ?
     `<span class="catalog-cover phones-preview" aria-hidden="true">${[1,3,5].map(n =>
       `<img src="${W}horo/s${n}.webp" alt="" loading="lazy" decoding="async">`).join('')}</span>` :
@@ -2266,67 +2277,136 @@ CV.addEventListener('wheel', e => { const s = e.target.closest('.pscroll, .bview
   const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1), max = s.scrollHeight - s.clientHeight;
   const inner = clamp(dy, -s.scrollTop, max - s.scrollTop); e.preventDefault();
   s.scrollTop += inner; CV.scrollTop += dy - inner; }, {passive:false});
-/* ---------------- DEKA: vinyl shop case with a clickable prototype ---------------- */
-const DKP = {
-  home: [4558, [[632, 640, 176, 48, "catalog"], [477, 20, 70, 40, "catalog"], [571, 20, 62, 40, "drops"], [657, 20, 63, 40, "genres"], [744, 20, 55, 40, "about"], [823, 20, 80, 40, "delivery"], [1192, 20, 40, 40, "search"], [1240, 20, 40, 40, "fav"], [1288, 20, 40, 40, "cart"], [1336, 20, 40, 40, "login"], [1192, 808, 184, 48, "drops"], [1246, 968, 130, 48, "catalog"], [64, 1056, 304, 304, "product"], [1263, 2164, 113, 48, "genres"], [64, 20, 124, 40, "home"]]],
-  catalog: [2621, [[64, 24, 123, 32, "home"], [571, 20, 62, 40, "drops"], [657, 20, 63, 40, "genres"], [744, 20, 55, 40, "about"], [823, 20, 80, 40, "delivery"], [1192, 20, 40, 40, "search"], [1240, 20, 40, 40, "fav"], [1288, 20, 40, 40, "cart"], [1336, 20, 40, 40, "login"], [1072, 938, 304, 304, "product"]]],
-  product: [2758, [[64, 24, 123, 32, "home"], [477, 20, 70, 40, "catalog"], [571, 20, 62, 40, "drops"], [657, 20, 63, 40, "genres"], [744, 20, 55, 40, "about"], [823, 20, 80, 40, "delivery"], [1192, 20, 40, 40, "search"], [1240, 20, 40, 40, "fav"], [1288, 20, 40, 40, "cart"], [1336, 20, 40, 40, "login"], [744, 538, 576, 48, "cart"]]],
-  drops: [2803, [[64, 24, 123, 32, "home"], [477, 20, 70, 40, "catalog"], [657, 20, 63, 40, "genres"], [744, 20, 55, 40, "about"], [823, 20, 80, 40, "delivery"], [1192, 20, 40, 40, "search"], [1240, 20, 40, 40, "fav"], [1288, 20, 40, 40, "cart"], [1336, 20, 40, 40, "login"]]],
-  genres: [1701, [[64, 24, 123, 32, "home"], [477, 20, 70, 40, "catalog"], [571, 20, 62, 40, "drops"], [744, 20, 55, 40, "about"], [823, 20, 80, 40, "delivery"], [1192, 20, 40, 40, "search"], [1240, 20, 40, 40, "fav"], [1288, 20, 40, 40, "cart"], [1336, 20, 40, 40, "login"], [512, 744, 416, 400, "rock"]]],
-  rock: [2465, [[64, 24, 123, 32, "home"], [477, 20, 70, 40, "catalog"], [571, 20, 62, 40, "drops"], [657, 20, 63, 40, "genres"], [744, 20, 55, 40, "about"], [823, 20, 80, 40, "delivery"], [1192, 20, 40, 40, "search"], [1240, 20, 40, 40, "fav"], [1288, 20, 40, 40, "cart"], [1336, 20, 40, 40, "login"], [400, 1080, 304, 304, "product"]]],
-  search: [900, [[1297, 61, 26, 20, "home"], [1226, 148, 150, 24, "catalog"]]],
-  notfound: [1811, [[64, 24, 123, 32, "home"], [477, 20, 70, 40, "catalog"], [571, 20, 62, 40, "drops"], [657, 20, 63, 40, "genres"], [744, 20, 55, 40, "about"], [823, 20, 80, 40, "delivery"], [1192, 20, 40, 40, "search"], [1240, 20, 40, 40, "fav"], [1288, 20, 40, 40, "cart"], [1336, 20, 40, 40, "login"], [1297, 165, 26, 20, "home"], [64, 804, 304, 304, "product"]]],
-  cart: [2022, [[64, 24, 123, 32, "home"], [477, 20, 70, 40, "catalog"], [571, 20, 62, 40, "drops"], [657, 20, 63, 40, "genres"], [744, 20, 55, 40, "about"], [823, 20, 80, 40, "delivery"], [1192, 20, 40, 40, "search"], [1240, 20, 40, 40, "fav"], [1336, 20, 40, 40, "login"], [992, 621, 352, 48, "checkout"]]],
-  cartempty: [1785, [[64, 24, 123, 32, "home"], [477, 20, 70, 40, "catalog"], [571, 20, 62, 40, "drops"], [657, 20, 63, 40, "genres"], [744, 20, 55, 40, "about"], [823, 20, 80, 40, "delivery"], [1192, 20, 40, 40, "search"], [1240, 20, 40, 40, "fav"], [1288, 20, 40, 40, "cart"], [1336, 20, 40, 40, "login"], [500, 528, 237, 48, "catalog"], [745, 528, 195, 50, "drops"]]],
-  checkout: [1156, [[64, 24, 123, 32, "home"], [992, 637, 352, 48, "done"], [447, 28, 90, 24, "cart"]]],
-  done: [1287, [[64, 24, 123, 32, "home"], [477, 20, 70, 40, "catalog"], [571, 20, 62, 40, "drops"], [657, 20, 63, 40, "genres"], [744, 20, 55, 40, "about"], [823, 20, 80, 40, "delivery"], [1192, 20, 40, 40, "search"], [1240, 20, 40, 40, "fav"], [1288, 20, 40, 40, "cart"], [1336, 20, 40, 40, "login"], [489, 680, 222, 48, "order"], [719, 680, 232, 50, "catalog"]]],
-  login: [900, [[864, 555, 432, 48, "orders"], [968, 753, 142, 20, "register"]]],
-  register: [900, [[996, 827, 42, 20, "login"], [864, 629, 432, 48, "orders"]]],
-  orders: [1443, [[64, 24, 123, 32, "home"], [477, 20, 70, 40, "catalog"], [571, 20, 62, 40, "drops"], [657, 20, 63, 40, "genres"], [744, 20, 55, 40, "about"], [823, 20, 80, 40, "delivery"], [1192, 20, 40, 40, "search"], [1240, 20, 40, 40, "fav"], [1288, 20, 40, 40, "cart"], [1336, 20, 40, 40, "login"], [1232, 392, 120, 36, "order"], [64, 216, 256, 40, "orders"], [64, 264, 256, 40, "fav"], [64, 360, 256, 40, "profile"]]],
-  order: [1477, [[64, 24, 123, 32, "home"], [477, 20, 70, 40, "catalog"], [571, 20, 62, 40, "drops"], [657, 20, 63, 40, "genres"], [744, 20, 55, 40, "about"], [823, 20, 80, 40, "delivery"], [1192, 20, 40, 40, "search"], [1240, 20, 40, 40, "fav"], [1288, 20, 40, 40, "cart"], [1336, 20, 40, 40, "login"], [416, 136, 76, 20, "orders"], [64, 216, 256, 40, "orders"], [64, 264, 256, 40, "fav"], [64, 360, 256, 40, "profile"]]],
-  profile: [1677, [[64, 24, 123, 32, "home"], [477, 20, 70, 40, "catalog"], [571, 20, 62, 40, "drops"], [657, 20, 63, 40, "genres"], [744, 20, 55, 40, "about"], [823, 20, 80, 40, "delivery"], [1192, 20, 40, 40, "search"], [1240, 20, 40, 40, "fav"], [1288, 20, 40, 40, "cart"], [1336, 20, 40, 40, "login"], [64, 216, 256, 40, "orders"], [64, 264, 256, 40, "fav"], [64, 360, 256, 40, "profile"]]],
-  fav: [1837, [[64, 24, 123, 32, "home"], [477, 20, 70, 40, "catalog"], [571, 20, 62, 40, "drops"], [657, 20, 63, 40, "genres"], [744, 20, 55, 40, "about"], [823, 20, 80, 40, "delivery"], [1192, 20, 40, 40, "search"], [1288, 20, 40, 40, "cart"], [1336, 20, 40, 40, "login"], [1123, 142, 253, 50, "cart"], [64, 830, 304, 304, "product"]]],
-  about: [3252, [[64, 24, 123, 32, "home"], [477, 20, 70, 40, "catalog"], [571, 20, 62, 40, "drops"], [657, 20, 63, 40, "genres"], [823, 20, 80, 40, "delivery"], [1192, 20, 40, 40, "search"], [1240, 20, 40, 40, "fav"], [1288, 20, 40, 40, "cart"], [1336, 20, 40, 40, "login"], [522, 2573, 221, 48, "drops"]]],
-  delivery: [1926, [[64, 24, 123, 32, "home"], [477, 20, 70, 40, "catalog"], [571, 20, 62, 40, "drops"], [657, 20, 63, 40, "genres"], [744, 20, 55, 40, "about"], [1192, 20, 40, 40, "search"], [1240, 20, 40, 40, "fav"], [1288, 20, 40, 40, "cart"], [1336, 20, 40, 40, "login"]]],
-  '404': [900, [[64, 24, 123, 32, "home"], [477, 20, 70, 40, "catalog"], [571, 20, 62, 40, "drops"], [657, 20, 63, 40, "genres"], [744, 20, 55, 40, "about"], [823, 20, 80, 40, "delivery"], [1192, 20, 40, 40, "search"], [1240, 20, 40, 40, "fav"], [1288, 20, 40, 40, "cart"], [1336, 20, 40, 40, "login"], [555, 663, 182, 48, "home"], [745, 663, 141, 50, "catalog"]]],
-};
-const DKG = {ru:[['Витрина', [['home', 'Главная'], ['catalog', 'Каталог'], ['product', 'Карточка пластинки'], ['drops', 'Дропы'], ['genres', 'Жанры'], ['rock', 'Жанр: рок']]],
-  ['Покупка', [['search', 'Поиск'], ['notfound', 'Ничего не найдено'], ['cart', 'Корзина'], ['cartempty', 'Пустая корзина'], ['checkout', 'Оформление'], ['done', 'Заказ принят']]],
-  ['Кабинет', [['login', 'Вход'], ['register', 'Регистрация'], ['orders', 'Мои заказы'], ['order', 'Заказ'], ['profile', 'Профиль'], ['fav', 'Избранное']]],
-  ['Инфо', [['about', 'О нас'], ['delivery', 'Доставка'], ['404', '404']]]],
- en:[['Storefront', [['home', 'Home'], ['catalog', 'Catalogue'], ['product', 'Record details'], ['drops', 'Drops'], ['genres', 'Genres'], ['rock', 'Genre: rock']]],
-  ['Purchase', [['search', 'Search'], ['notfound', 'No results'], ['cart', 'Cart'], ['cartempty', 'Empty cart'], ['checkout', 'Checkout'], ['done', 'Order placed']]],
-  ['Account', [['login', 'Sign in'], ['register', 'Register'], ['orders', 'My orders'], ['order', 'Order'], ['profile', 'Profile'], ['fav', 'Favourites']]],
-  ['Info', [['about', 'About'], ['delivery', 'Delivery'], ['404', '404']]]]};
-const dkScreenName = k => DKG[lang].flatMap(([, screens]) => screens).find(([id]) => id === k)?.[1] || k;
-const dkScreen = k => { const [H, hs] = DKP[k];
-  return `<div class="pin"><img src="w/deka/${k}.webp" width="1440" height="${H}" alt="${dkScreenName(k)}" draggable="false">${hs.map(([x, y, w, h, to]) => `<button class="dks" data-to="${to}" style="left:${x / 14.4}%;top:${y / H * 100}%;width:${w / 14.4}%;height:${h / H * 100}%" aria-label="${dkScreenName(to)}"></button>`).join('')}</div>`; };
-function dkGo(k) {
-  const view = $('#dkView', CV), select = $('#dk-screen-select', CV);
-  if (!view || !select || !Object.prototype.hasOwnProperty.call(DKP, k)) return;
-  const hotspotFocused = view.contains(document.activeElement);
-  view.innerHTML = dkScreen(k);
-  view.scrollTop = 0;
-  select.value = k;
-  $('.dkurl', CV).textContent = 'deka.shop/' + (k === 'home' ? '' : k);
-  if (hotspotFocused) view.focus({preventScroll:true});
-  if (!RM) gsap.fromTo(view.firstChild, {opacity:0}, {opacity:1, duration:.3});
-}
-CV.addEventListener('change', event => {
-  if (event.target.id === 'dk-screen-select') dkGo(event.target.value);
-});
-CV.addEventListener('click', event => {
-  const hotspot = event.target.closest('.dks');
-  if (hotspot) dkGo(hotspot.dataset.to);
-});
+const dekaCaseImages = [
+  {
+    "id": "catalog",
+    "title": "Каталог",
+    "en": "Catalogue",
+    "height": 2621
+  },
+  {
+    "id": "product",
+    "title": "Карточка пластинки",
+    "en": "Record details",
+    "height": 2758
+  },
+  {
+    "id": "drops",
+    "title": "Дропы",
+    "en": "Drops",
+    "height": 2803
+  },
+  {
+    "id": "genres",
+    "title": "Жанры",
+    "en": "Genres",
+    "height": 1701
+  },
+  {
+    "id": "rock",
+    "title": "Жанр: рок",
+    "en": "Genre: rock",
+    "height": 2465
+  },
+  {
+    "id": "search",
+    "title": "Поиск",
+    "en": "Search",
+    "height": 900
+  },
+  {
+    "id": "notfound",
+    "title": "Ничего не найдено",
+    "en": "No results",
+    "height": 1811
+  },
+  {
+    "id": "cart",
+    "title": "Корзина",
+    "en": "Cart",
+    "height": 2022
+  },
+  {
+    "id": "cartempty",
+    "title": "Пустая корзина",
+    "en": "Empty cart",
+    "height": 1785
+  },
+  {
+    "id": "checkout",
+    "title": "Оформление",
+    "en": "Checkout",
+    "height": 1156
+  },
+  {
+    "id": "done",
+    "title": "Заказ принят",
+    "en": "Order placed",
+    "height": 1287
+  },
+  {
+    "id": "login",
+    "title": "Вход",
+    "en": "Sign in",
+    "height": 900
+  },
+  {
+    "id": "register",
+    "title": "Регистрация",
+    "en": "Register",
+    "height": 900
+  },
+  {
+    "id": "orders",
+    "title": "Мои заказы",
+    "en": "My orders",
+    "height": 1443
+  },
+  {
+    "id": "order",
+    "title": "Заказ",
+    "en": "Order",
+    "height": 1477
+  },
+  {
+    "id": "profile",
+    "title": "Профиль",
+    "en": "Profile",
+    "height": 1677
+  },
+  {
+    "id": "fav",
+    "title": "Избранное",
+    "en": "Favourites",
+    "height": 1837
+  },
+  {
+    "id": "about",
+    "title": "О нас",
+    "en": "About",
+    "height": 2733
+  },
+  {
+    "id": "delivery",
+    "title": "Доставка",
+    "en": "Delivery",
+    "height": 1926
+  },
+  {
+    "id": "404",
+    "title": "404",
+    "en": "404",
+    "height": 900
+  }
+];
 const DKT = {
  ru:{ch:['Задача', 'Анализ', 'Концепция', 'Решение', 'Итог'], ds:'Дизайн-система', keysH:'Самые важные решения', empty:'Пустые состояния',
   task:'ДЕКА - магазин редких и лимитированных пластинок в Петербурге. Задача была собрать ему интернет-магазин целиком: айдентику, витрину, путь покупки, личный кабинет и дизайн-систему, на которой всё это держится.',
   tri:[['Продукт', 'Интернет-магазин винила: каталог, лимитированные дропы и самовывоз с Рубинштейна.'], ['Для кого', 'Коллекционеры, которые охотятся за конкретным изданием, и те, кто только собирает первую полку.'], ['Проблема', 'Обычный магазин показывает пластинку как товар: обложка и цена. Коллекционеру важно другое: пресс, год, состояние конверта и звук. Без этого дорогую пластинку онлайн не купят.']],
   aud:'Перед дизайном я разобрала, что важно человеку, который покупает пластинку онлайн, и что его останавливает на полпути.',
   find:[['Хочется услышать', 'Покупатель хочет понять звук и состояние до покупки, а не после.'], ['Лимитки уходят быстро', 'Тираж в 200 копий может разойтись за сутки. О дропе нужно знать заранее и не терять время на кассе.'], ['Фильтры коллекционера', 'Ищут не просто «рок», а по году, формату и состоянию: Mint, VG+.'], ['Доверие', 'Дорогую пластинку покупают, когда понятно, кто её проверил и что будет при браке.']],
-  idea:'Хотелось, чтобы сайт ощущался как вечер в магазине пластинок: тёмный зал, тёплый свет и яркий конверт, который сразу цепляет взгляд. Поэтому интерфейс почти чёрный и спокойный, а цвет дают обложки и один коралловый акцент, как «яблоко» на пластинке.',
-  dsc:[['Айдентика', 'Знак - пластинка, у которой тонарм превращается в ноту. Он же живёт в логотипе, на экране входа и на 404.'], ['Цвет', 'Тёмная основа, коралловый акцент для действий и свой цвет у каждого жанра, чтобы ориентироваться в каталоге по точке.'], ['Компоненты', 'Карточка товара, кнопки, чипсы, бейджи и поля собраны в библиотеку. Все 21 экран собраны из одних и тех же деталей.']],
+  idea:'Первый экран отсылает к печатным обложкам пластинок. На тёплом оранжевом фоне стоят крупная антиква и чёрный винил, а каталог открывается прямо с первого экрана.',
+  dsc:[['Айдентика', 'Линейный знак соединяет канавку пластинки и тонарм. Он читается и отдельно, и рядом с надписью «ДЕКА».'], ['Цвет', 'Тёмная основа, коралловый акцент для действий и свой цвет у каждого жанра, чтобы ориентироваться в каталоге по точке.'], ['Компоненты', 'Карточка товара, кнопки, чипсы, бейджи и поля собраны в библиотеку. Все 21 экран собраны из одних и тех же деталей.']],
   feat:[['d_player', 'Пластинку можно послушать', 'Отрывок трека включается прямо в карточке. Это закрывает главный вопрос перед покупкой: а как она звучит.'],
    ['d_drop', 'Дроп с таймером', 'Следующий дроп виден заранее: таймер, тираж, цена и лимит в одни руки. Напоминание приходит письмом за час до старта.'],
    ['d_filters', 'Фильтры как у коллекционера', 'Год, формат и состояние по шкале Goldmine вынесены в фильтры. Бейджи «лимит», «б/у VG+», «с автографом» видно прямо на обложке.'],
@@ -2342,8 +2422,8 @@ const DKT = {
   tri:[['Product', 'An online vinyl store: catalogue, limited drops and pickup on Rubinsteina street.'], ['Audience', 'Collectors hunting for a specific pressing, and people building their very first shelf.'], ['Problem', 'A regular shop shows a record as a product: cover and price. A collector needs more: pressing, year, sleeve condition and sound. Without that nobody buys an expensive record online.']],
   aud:'Before designing I worked out what matters to someone buying a record online, and what stops them halfway.',
   find:[['They want to hear it', 'Buyers want to know the sound and condition before paying, not after.'], ['Limited runs sell fast', 'A run of 200 copies can be gone in a day. People need to know about a drop early and not lose time at checkout.'], ['Collector filters', 'They search by year, format and grade, Mint or VG+, not just by genre.'], ['Trust', 'People buy an expensive record when it is clear who checked it and what happens if it is faulty.']],
-  idea:'I wanted the site to feel like an evening in a record shop: a dark room, warm light and a bright sleeve that grabs your eye. So the interface is almost black and calm, and colour comes from the covers and a single coral accent, like the label on a record.',
-  dsc:[['Identity', 'The mark is a record whose tonearm turns into a note. It lives in the logo, on the sign-in screen and on the 404.'], ['Colour', 'A dark base, coral for actions and a colour per genre, so you can find your way in the catalogue by a dot.'], ['Components', 'Product card, buttons, chips, badges and fields are one library. All 21 screens are built from the same parts.']],
+  idea:'The storefront takes its cues from printed record sleeves. Large serif type and a black record sit on warm orange, with a direct route to the catalogue.',
+  dsc:[['Identity', 'The line mark combines a record groove and a tonearm, and pairs with the ДЕКА wordmark.'], ['Colour', 'A dark base, coral for actions and a colour per genre, so you can find your way in the catalogue by a dot.'], ['Components', 'Product card, buttons, chips, badges and fields are one library. All 21 screens are built from the same parts.']],
   feat:[['d_player', 'You can listen first', 'A track preview plays right on the product page. It answers the main question before buying: how does it sound.'],
    ['d_drop', 'Drops with a timer', 'The next drop is visible in advance: timer, run size, price and a one-per-person limit. A reminder email arrives an hour before.'],
    ['d_filters', 'Collector filters', 'Year, format and Goldmine grade are filters. Badges like limited, used VG+ and signed sit right on the cover.'],
@@ -2354,28 +2434,26 @@ const DKT = {
   res:'The result is a shop where the path from home to payment takes a few steps and a collector sees everything important before buying. Plus a design system that lets it grow calmly.',
   met:[['21', 'screens'], ['4', 'flows: storefront, purchase, account, info'], ['1', 'design system for everything']],
   keys:['Let the record play right on the product page.', 'Put year, format and grade into filters and badges, the way collectors are used to.', 'Gave drops their own section with a timer and a reminder.', 'Led every empty screen to a next step.']}};
+
 function renderDeka() {
-  const T2 = DKT[lang] || DKT.ru, G = DKG[lang] || DKG.ru, sec = (n, b) => `<section class="ch" id="ch${n}"><div class="mono chn">${T2.ch[n]}</div><div class="chb">${b}</div></section>`;
-  const label = lang === 'en' ? 'Prototype screen' : 'Экран прототипа';
-  const help = lang === 'en' ? 'Choose a screen or click the links and buttons inside the mockup.' : 'Выбери экран из списка или нажимай на ссылки и кнопки внутри макета.';
-  const options = G.map(([group, screens]) => `<optgroup label="${group}">${screens.map(([id,name]) =>
-    `<option value="${id}">${name}</option>`).join('')}</optgroup>`).join('');
-  const proto = `<div class="dkproto"><div class="dk-controls">
-      <div class="dk-picker"><label for="dk-screen-select">${label}</label><select id="dk-screen-select" aria-describedby="dk-help">${options}</select></div>
-      <p class="dk-help" id="dk-help">${help}</p>
-    </div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span class="mono dkurl">deka.shop/</span></div>
-    <div class="bview" id="dkView" data-lenis-prevent tabindex="-1" aria-label="${label}"></div></div></div>`;
-  const fig = ([img, h, p]) => `<div class="dkf"><img src="w/deka/${img}.webp"${caseImageSize(W + `deka/${img}.webp`)} alt="${h}" loading="lazy" draggable="false"><div><h3>${h}</h3><p>${p}</p></div></div>`;
-  return `<div class="cover2">${proto}</div>
-    ${sec(0, `<p class="big">${T2.task}</p><div class="tri">${T2.tri.map(x => `<div class="cardc"><span class="mono">${x[0]}</span><p>${x[1]}</p></div>`).join('')}</div>`)}
-    ${sec(1, `<p class="big">${T2.aud}</p><div class="quad">${T2.find.map(x => `<div class="cardc"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>`)}
-    ${sec(2, `<p class="big">${T2.idea}</p><div class="tri">${T2.dsc.map(x => `<div class="cardc"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>
-      <div class="mono label" style="margin-top:56px">${T2.ds}</div><div class="browser dkds"><div class="bview" data-lenis-prevent><img src="w/deka/ds.webp" alt="${T2.ds}" draggable="false"></div></div>`)}
-    ${sec(3, `<div class="dkfs">${T2.feat.map(fig).join('')}</div>
-      <div class="mono label" style="margin-top:56px">${T2.empty}</div><p class="big">${T2.emptyT}</p>
-      <div class="tri dke">${['d_empty1', 'd_empty2', 'd_404'].map(i => `<img src="w/deka/${i}.webp"${caseImageSize(W + `deka/${i}.webp`)} alt="" loading="lazy" draggable="false">`).join('')}</div>`)}
-    ${sec(4, `<p class="big">${T2.res}</p><div class="sys" style="--c:3">${T2.met.map(m => `<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}</div>
-      <div class="mono label" style="margin-top:56px">${T2.keysH}</div><ol class="keys">${T2.keys.map(k => `<li>${k}</li>`).join('')}</ol>`)}`;
+  const T2 = DKT[lang] || DKT.ru;
+  const en = lang === 'en';
+  const base = W + 'cases/vinyl/';
+  const section = (i, body) => `<section class="ch" id="ch${i}"><h2 class="mono chn">${T2.ch[i]}</h2><div class="chb">${body}</div></section>`;
+  const screenImage = (id, name, height, lazy = true) => `<img src="${base}${id}.svg" width="1440" height="${height}" alt="${name}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
+  const figures = dekaCaseImages.map(({id,title,en:english,height}) => {
+    const label = en ? english : title;
+    return `<figure>${screenImage(id,label,height)}<figcaption>${label}</figcaption></figure>`;
+  }).join('');
+  const feat = T2.feat.map(([id,title,copy]) => `<div class="dkf"><img src="${base}${id}.webp" alt="${title}" loading="lazy"><div><h3>${title}</h3><p>${copy}</p></div></div>`).join('');
+  return `<div class="cover2 deka-case-cover">${screenImage('home',en?'DEKA homepage':'Первый экран ДЕКИ',922,false)}</div>
+    ${section(0, `<p class="big">${T2.task}</p><div class="tri">${T2.tri.map(x=>`<div class="cardc"><span class="mono">${x[0]}</span><p>${x[1]}</p></div>`).join('')}</div>`)}
+    ${section(1, `<p class="big">${T2.aud}</p><div class="quad">${T2.find.map(x=>`<div class="cardc"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>`)}
+    ${section(2, `<p class="big">${T2.idea}</p><div class="tri">${T2.dsc.map(x=>`<div class="cardc"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>
+      <details class="deka-case-screens"><summary>${T2.ds}</summary>${screenImage('identity',T2.ds,3120)}</details>`)}
+    ${section(3, `<div class="dkfs">${feat}</div><figure class="deka-case-collection">${screenImage('collections',en?'Record selections':'Подборки пластинок',668)}</figure>
+      <details class="deka-case-screens"><summary>${en?'All screens':'Все экраны'}</summary><div class="deka-case-grid">${figures}</div></details>`)}
+    ${section(4, `<p class="big">${T2.res}</p><div class="sys" style="--c:3">${T2.met.map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}</div>`)}`;
 }
 /* ---------------- boot ---------------- */
 function boot() {

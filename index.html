@@ -714,7 +714,9 @@ body.dirmode #dnav{mix-blend-mode:normal}
 .catalog-card{display:block;min-width:0}
 .catalog-cover{position:relative;display:grid;place-items:center;overflow:hidden;aspect-ratio:16/9;background:var(--bg2);clip-path:var(--st8)}
 .catalog-cover>img{display:block;width:100%;height:100%;object-fit:contain}
-.catalog-cover:is(.deka,.moko)>img{object-fit:cover}
+.catalog-cover.moko>img{object-fit:cover}
+.catalog-cover:is(.deka,.tidevault){clip-path:none;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.catalog-cover:is(.deka,.tidevault)>img{width:auto;height:auto;max-width:100%;max-height:100%}
 .catalog-cover.moko>img{object-position:center 58%}
 .catalog-cover.balance>img,.catalog-cover.aura>img{height:100%;width:auto;max-width:100%}
 .catalog-cover.iso>img{width:93%;height:93%}
@@ -731,11 +733,13 @@ a.catalog-card:focus-visible{outline:2px solid var(--cream);outline-offset:8px}
 a.catalog-card:focus-visible h2{color:var(--cream2)}
 @media(hover:hover){
   a.catalog-card:hover h2{color:var(--cream2)}
-  a.catalog-card:hover .catalog-cover>img{transform:scale(1.025)}
+  a.catalog-card:hover .catalog-cover:not(.deka,.tidevault)>img{transform:scale(1.025)}
   a.catalog-card:hover h2 span{color:var(--l1);transform:translateX(-4px)}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   a.catalog-card .catalog-cover>img,a.catalog-card h2 span{transition:transform .18s ease-out}
+  a.catalog-card .catalog-cover:is(.deka,.tidevault){transition:transform .18s ease-out}
+  a.catalog-card:hover .catalog-cover:is(.deka,.tidevault){transform:scale(1.025)}
 }
 @media(prefers-reduced-motion:reduce){
   a.catalog-card:hover .catalog-cover>img,a.catalog-card:hover h2 span{transform:none}
@@ -789,11 +793,11 @@ a.catalog-card:focus-visible h2{color:var(--cream2)}
 </style>
 <link rel="stylesheet" href="w/portfolio-hero-cta.css">
 <style>
-.short-case-cover img{display:block;width:100%;height:auto;clip-path:var(--st8)}
+.short-case-cover{display:grid;justify-items:center}
+.short-case-cover img{display:block;width:auto;height:auto;max-width:min(100%,56rem);max-height:min(65svh,36rem);object-fit:contain}
 .short-case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:24px}
 .short-case-grid figure{margin:0;min-width:0}
-.short-case-grid img{display:block;width:100%;height:auto;aspect-ratio:12/7;object-fit:cover;object-position:top;clip-path:var(--st8)}
-.short-case-grid.is-store img{aspect-ratio:6/5}
+.short-case-grid img{display:block;width:100%;height:auto}
 .short-case-grid figcaption{margin-top:8px;color:var(--cream);opacity:.78}
 .case-brand-panel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:start;margin-top:24px}
 .case-brand-logo{display:grid;justify-items:start;align-content:start;gap:8px}

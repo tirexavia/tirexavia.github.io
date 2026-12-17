@@ -47,7 +47,7 @@ ul{list-style:none}
   animation:grain 1s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,3%)}80%{transform:translate(3%,1%)}100%{transform:translate(0,0)}}
 
-#cursor{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--cream);z-index:200;pointer-events:none;visibility:hidden}
+#cursor{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--cream);box-shadow:0 0 0 2px var(--ink);z-index:200;pointer-events:none;visibility:hidden}
 #cursor.on{visibility:visible}
 @media (pointer:coarse){#cursor{display:none}}
 
@@ -726,6 +726,20 @@ body.dirmode #dnav{mix-blend-mode:normal}
 .catalog-card h2 span{font-size:.75em;flex:none}
 .catalog-card p{font-size:15px;line-height:1.5;opacity:.8}
 .catalog-card .catalog-tags{display:block;margin-top:6px;opacity:.7}
+a.catalog-card:hover,a.catalog-card:hover h2,a.catalog-card:focus-visible h2{text-decoration:none}
+a.catalog-card:focus-visible{outline:2px solid var(--cream);outline-offset:8px}
+a.catalog-card:focus-visible h2{color:var(--cream2)}
+@media(hover:hover){
+  a.catalog-card:hover h2{color:var(--cream2)}
+  a.catalog-card:hover .catalog-cover>img{transform:scale(1.025)}
+  a.catalog-card:hover h2 span{color:var(--l1);transform:translateX(-4px)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  a.catalog-card .catalog-cover>img,a.catalog-card h2 span{transition:transform .18s ease-out}
+}
+@media(prefers-reduced-motion:reduce){
+  a.catalog-card:hover .catalog-cover>img,a.catalog-card:hover h2 span{transform:none}
+}
 .catalog footer{margin-top:clamp(44px,7vw,96px);padding-inline:0}
 .catalog :is(a, h1):focus-visible{outline:2px solid var(--cream);outline-offset:3px}
 .catalog-filters a:focus-visible{outline-offset:-4px}
@@ -775,13 +789,37 @@ body.dirmode #dnav{mix-blend-mode:normal}
 </style>
 <link rel="stylesheet" href="w/portfolio-hero-cta.css">
 <style>
-.deka-case-cover img,.deka-case-screens img,.deka-case-collection img{display:block;max-width:100%;height:auto}
-.deka-case-screens{margin-top:32px}.deka-case-screens summary{padding:16px 0;font-weight:600}
-.deka-case-screens summary:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
-.deka-case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
-.deka-case-grid figure,.deka-case-collection{margin:0}.deka-case-collection{margin-top:40px}
-.deka-case-grid figcaption{margin-top:8px;color:var(--cream);opacity:.78}
-@media(max-width:680px){.deka-case-grid{grid-template-columns:1fr}}
+.short-case-cover img{display:block;width:100%;height:auto;clip-path:var(--st8)}
+.short-case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:24px}
+.short-case-grid figure{margin:0;min-width:0}
+.short-case-grid img{display:block;width:100%;height:auto;aspect-ratio:12/7;object-fit:cover;object-position:top;clip-path:var(--st8)}
+.short-case-grid.is-store img{aspect-ratio:6/5}
+.short-case-grid figcaption{margin-top:8px;color:var(--cream);opacity:.78}
+.case-brand-panel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:start;margin-top:24px}
+.case-brand-logo{display:grid;justify-items:start;align-content:start;gap:8px}
+.case-brand-logo img{max-width:100%;height:auto}
+.case-palette{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.case-palette b,.case-palette code{display:block}
+.case-palette i{display:block;height:32px;background:var(--swatch);margin-bottom:8px;border:1px solid var(--line);clip-path:var(--st8)}
+.case-palette code{color:inherit;opacity:.72}
+:root{--tide-deep:#123B48;--tide-teal:#477B83;--tide-foam:#EAF0EA;--tide-lime:#CDECA8}
+.tide-case-brand .short-case-type{margin-top:24px}
+@font-face{font-family:"DEKA Golos";src:url("w/fonts/GolosText.ttf") format("truetype");font-weight:400 900;font-display:swap}
+:root{--deka-charcoal:#141414;--deka-panel:#201D1B;--deka-cream:#F0ECE4;--deka-coral:#F55336;--deka-type:"DEKA Golos",system-ui,sans-serif}
+.deka-brand .case-brand-panel{grid-template-columns:120px minmax(0,1.3fr) minmax(0,1fr);align-items:start;gap:24px;max-width:768px}
+.deka-brand-card{display:grid;align-content:start;gap:16px;min-width:0}
+.deka-brand-card h3{margin:0;font-size:20px;line-height:24px}
+.deka-brand .case-brand-logo b{font:800 24px/24px var(--deka-type)}
+.deka-brand .case-palette{grid-auto-rows:1fr;gap:16px;align-items:start}
+.deka-brand .case-palette b,.deka-brand .case-palette code{font-size:13px;line-height:16px}
+.deka-type{display:grid;align-content:start;gap:8px}
+.deka-type-name{font:500 16px/24px var(--deka-type)}
+.deka-type div{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:8px}
+.deka-type b{font:800 40px/40px var(--deka-type)}
+.deka-type div:nth-of-type(2) b{font-weight:400}
+.deka-type span{font-size:13px;line-height:16px}
+@media(max-width:760px){.deka-brand .case-brand-panel{grid-template-columns:1fr;gap:24px}}
+@media(max-width:680px){.short-case-grid,.case-brand-panel{grid-template-columns:1fr;gap:24px}}
 </style></head>
 <body>
 <div id="pre" aria-hidden="true">
@@ -925,8 +963,20 @@ const CASES = [
    videos:['Бургеры, хот-доги и комбо', 'Пицца, закуски и напитки'],
    result:'Подготовила два лайтбокса, печатное меню и два ролика. На лайтбоксах видны главные предложения и цены, печатное меню помогает сравнить позиции, а на экранах по очереди показываются категории.'
   }},
+ {id:'tidevault', d:'web', y:2026, t:'Tidevault', spec:'Веб · сайт выставки', sub:'Сайт выставки-океанариума: программы, расписание и выбор сеанса.', cover:W + 'cases/tidevault/home.jpg', kind:'short-case',
+  facts:[['Проект','Концепт сайта выставки'],['Роль','Веб-дизайн и разработка']],
+  brief:{
+    chapters:['Задача','Как устроен сайт','Фирменный стиль','Самые важные решения'],
+    task:'Сделала сайт выставки об океане, чтобы посетитель мог понять, что увидит, выбрать программу и заранее спланировать визит.',
+    flow:'С главной можно сразу перейти к программам или расписанию. В программах видны возраст, длительность и ведущий. В расписании можно выбрать день и перейти к демонстрационному бронированию.',
+    shots:[['programmes','Программы выставки'],['schedule','Расписание и сеансы']],
+    brand:'В логотипе соединила ракушку и волну. На тёмном фоне знак светлый, чтобы детали хорошо читались.',
+    type:'Крупные заголовки набраны Cormorant Garamond, текст и навигация — Manrope. Тёмные морские оттенки поддерживают фотографии, а светло-зелёный выделяет кнопки покупки билетов.',
+    colours:['Глубокий синий','Морской бирюзовый','Пенный белый','Светло-зелёный'],
+    keys:["Предусмотрела два способа выбрать визит. Тем, кто ищет занятие по интересам, нужен список программ. Тем, у кого уже есть свободный день, удобнее начать с расписания.","В расписании рядом со временем видны цена и наличие мест. Можно отфильтровать сеансы по возрасту, а на заполненный сеанс нельзя начать запись.","При выборе билетов сразу пересчитывается итог. Перед подтверждением посетитель видит дату, время, количество билетов и общую стоимость."]
+  }},
  {id:'deka', d:'web', y:2026, t:'ДЕКА', spec:'Веб · интернет-магазин', sub:'Интернет-магазин редких и лимитированных пластинок.', cover:W + 'cases/vinyl/home.svg', kind:'deka',
-  facts:[['Проект', 'Интернет-магазин винила ДЕКА'], ['Роль', 'UX/UI, айдентика, дизайн-система'], ['Инструменты', 'Figma'], ['Объём', '21 экран и дизайн-система']]},
+  facts:[['Проект', 'Интернет-магазин винила ДЕКА'], ['Роль', 'UX/UI, айдентика, дизайн-система'], ['Инструменты', 'Figma'], ['Формат', 'Дизайн магазина']]},
  {id:'aura', d:'web', y:2026, t:'AURA Residence', spec:'Веб · лендинг', cover:W + 'aura/a0.webp', kind:'case',
   sub:'Лендинг жилого комплекса.',
   facts:[['Клиент', 'ЖК бизнес-класса AURA Residence'], ['Роль', 'UX/UI-дизайн, дизайн-система'], ['Инструменты', 'Figma'], ['Год', '2026']],
@@ -992,7 +1042,19 @@ const EN = {
   story:{task:'The brief was a brand for an everyday coffee shop: friendly, memorable at a glance, and just as strong on a small cup as on the sign above the door.',
    idea:'Coffee here is not a ritual, it is a small joy in an ordinary day. Hence soft rounded letters, playful blobs instead of strict graphics, and a heroine simply enjoying her cup.',
    did:[['Logo', 'A bold rounded wordmark plus a separate M mark. It reads from far away, so it became the shop sign.'], ['Shapes and colour', 'A system of blobs in deep blue and cream. Any new item can be built from these parts without starting from scratch.'], ['Packaging', 'Each roast got its own colour and shape: Sweet Balance light, Bright Blend blue, Dark Mood dark. You can pick a taste by the bag without reading the small print.'], ['Illustration', 'I drew a heroine with a cup. She appears on the cup, the tote bag and the window and makes the brand warmer and more human.']]}},
- deka:{t:'DEKA', spec:'Web · online store', sub:'An online store for rare and limited vinyl.', facts:[['Project', 'DEKA vinyl online store'], ['Role', 'UX/UI, identity, design system'], ['Tools', 'Figma'], ['Scope', '21 screens and a design system']]},
+ tidevault:{spec:'Web · exhibition website', sub:'An ocean exhibition website with programmes, a schedule and session selection.',
+  facts:[['Project','Exhibition website concept'],['Role','Web design and development']],
+  brief:{
+    chapters:['Task','How the site works','Visual identity','Key decisions'],
+    task:'I designed an ocean exhibition website to help visitors see what is on, choose a programme and plan their visit.',
+    flow:'The homepage links straight to programmes and the schedule. Programme cards show the age range, duration and host. Visitors can choose a day and try the demo booking flow.',
+    shots:[['programmes','Exhibition programmes'],['schedule','Schedule and sessions']],
+    brand:'The logo combines a shell and a wave. A light version keeps its details legible against the dark header.',
+    type:'Large headings and marine colours support the photography. Manrope keeps the body text and navigation readable, while light green draws attention to ticket buttons.',
+    colours:['Deep blue','Ocean teal','Foam white','Light green'],
+    keys:["I designed two ways to plan a visit. Visitors can start with programmes that interest them or go straight to the schedule for a day they already have free.","The schedule shows price and availability next to each time. Visitors can filter sessions by age, and sold-out sessions cannot be booked.","The total updates as tickets change. Visitors can review the date, time, ticket count and total before confirming."]
+  }},
+ deka:{t:'DEKA', spec:'Web · online store', sub:'An online store for rare and limited vinyl.', facts:[['Project', 'DEKA vinyl online store'], ['Role', 'UX/UI, identity, design system'], ['Tools', 'Figma'], ['Format', 'Store design']]},
  aura:{spec:'Web · landing page', sub:'A landing page for a residential complex.',
   facts:[['Client', 'AURA Residence, a premium residential complex'], ['Role', 'UX/UI design, design system'], ['Tools', 'Figma'], ['Year', '2026']],
   caps:['Key facts', 'Apartments', 'Location', 'Enquiry'],
@@ -1473,14 +1535,15 @@ function renderCase(c, from = 'works') {
   c = W8(c);
   const L = T[lang];
   const storyChapters = lang === 'en' ? ['Task', 'Idea', 'What I did', 'Identity'] : ['Задача', 'Идея', 'Что сделала', 'Айдентика'];
-  const chapters = c.kind === 'deka' ? DKT[lang].ch : c.kind === 'case' ? L.CH : c.editorial?.chapters || (c.story ? storyChapters : []);
+  const chapters = c.kind === 'deka' ? DKT[lang].chapters : c.kind === 'short-case' ? c.brief.chapters : c.kind === 'case' ? L.CH : c.editorial?.chapters || (c.story ? storyChapters : []);
   const backLink = `<a class="pill ghost back" href="#${from}">${L.back}</a>`;
   const head = `
-    <div class="mono label">${['case', 'deka', 'editorial'].includes(c.kind) ? (lang === 'en' ? 'Case · ' : 'Кейс · ') : ''}${c.spec}</div>
+    <div class="mono label">${['case', 'deka', 'editorial', 'short-case'].includes(c.kind) ? (lang === 'en' ? 'Case · ' : 'Кейс · ') : ''}${c.spec}</div>
     <h1>${c.t}<canvas class="tbot" data-id="title"></canvas></h1>${c.sub ? `<p class="csub">${c.sub}</p>` : ''}
     ${c.facts ? `<dl class="facts">${c.facts.map(f => `<div><dt class="mono">${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>` : ''}`;
   let body = '';
   if (c.kind === 'deka') body = renderDeka();
+  else if (c.kind === 'short-case') body = renderTidevault(c);
   else if (c.kind === 'editorial') body = renderEditorial(c);
   else if (c.kind === 'case') {
     const s = c.cs, sec = (n, b) => `<section class="ch" id="ch${n}"><div class="mono chn">${L.CH[n]}</div><div class="chb">${b}</div></section>`;
@@ -2208,8 +2271,9 @@ const catalogText = {
 const catalogFilters = ['all', 'web', 'graphic', 'anim', '3d'];
 const catalogHash = key => key === 'all' ? 'works' : 'dir-' + key;
 const lib = key => catalogText[lang][key];
-const catalogOrder = ['deka', 'hotishka', 'moko', 'aura', 'horo', 'iso', 'pulse', 'music'];
+const catalogOrder = ['tidevault', 'deka', 'hotishka', 'moko', 'aura', 'horo', 'iso', 'pulse', 'music'];
 const catalogMeta = {
+  tidevault:{tags:['web'], sub:['Сайт выставки-океанариума','Ocean exhibition website']},
   hotishka:{tags:['graphic','anim'], sub:['Меню, лайтбоксы и моушн для кафе','Menu, lightboxes and motion for a café']},
   deka:{cover:'cases/vinyl/home.svg', tags:['web'], sub:['Интернет-магазин винила','Vinyl record shop']},
   moko:{cover:'moko/m2.webp', sub:['Айдентика кофейни','Coffee shop identity']},
@@ -2277,183 +2341,69 @@ CV.addEventListener('wheel', e => { const s = e.target.closest('.pscroll, .bview
   const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1), max = s.scrollHeight - s.clientHeight;
   const inner = clamp(dy, -s.scrollTop, max - s.scrollTop); e.preventDefault();
   s.scrollTop += inner; CV.scrollTop += dy - inner; }, {passive:false});
-const dekaCaseImages = [
-  {
-    "id": "catalog",
-    "title": "Каталог",
-    "en": "Catalogue",
-    "height": 2621
-  },
-  {
-    "id": "product",
-    "title": "Карточка пластинки",
-    "en": "Record details",
-    "height": 2758
-  },
-  {
-    "id": "drops",
-    "title": "Дропы",
-    "en": "Drops",
-    "height": 2803
-  },
-  {
-    "id": "genres",
-    "title": "Жанры",
-    "en": "Genres",
-    "height": 1701
-  },
-  {
-    "id": "rock",
-    "title": "Жанр: рок",
-    "en": "Genre: rock",
-    "height": 2465
-  },
-  {
-    "id": "search",
-    "title": "Поиск",
-    "en": "Search",
-    "height": 900
-  },
-  {
-    "id": "notfound",
-    "title": "Ничего не найдено",
-    "en": "No results",
-    "height": 1811
-  },
-  {
-    "id": "cart",
-    "title": "Корзина",
-    "en": "Cart",
-    "height": 2022
-  },
-  {
-    "id": "cartempty",
-    "title": "Пустая корзина",
-    "en": "Empty cart",
-    "height": 1785
-  },
-  {
-    "id": "checkout",
-    "title": "Оформление",
-    "en": "Checkout",
-    "height": 1156
-  },
-  {
-    "id": "done",
-    "title": "Заказ принят",
-    "en": "Order placed",
-    "height": 1287
-  },
-  {
-    "id": "login",
-    "title": "Вход",
-    "en": "Sign in",
-    "height": 900
-  },
-  {
-    "id": "register",
-    "title": "Регистрация",
-    "en": "Register",
-    "height": 900
-  },
-  {
-    "id": "orders",
-    "title": "Мои заказы",
-    "en": "My orders",
-    "height": 1443
-  },
-  {
-    "id": "order",
-    "title": "Заказ",
-    "en": "Order",
-    "height": 1477
-  },
-  {
-    "id": "profile",
-    "title": "Профиль",
-    "en": "Profile",
-    "height": 1677
-  },
-  {
-    "id": "fav",
-    "title": "Избранное",
-    "en": "Favourites",
-    "height": 1837
-  },
-  {
-    "id": "about",
-    "title": "О нас",
-    "en": "About",
-    "height": 2733
-  },
-  {
-    "id": "delivery",
-    "title": "Доставка",
-    "en": "Delivery",
-    "height": 1926
-  },
-  {
-    "id": "404",
-    "title": "404",
-    "en": "404",
-    "height": 900
-  }
-];
 const DKT = {
- ru:{ch:['Задача', 'Анализ', 'Концепция', 'Решение', 'Итог'], ds:'Дизайн-система', keysH:'Самые важные решения', empty:'Пустые состояния',
-  task:'ДЕКА - магазин редких и лимитированных пластинок в Петербурге. Задача была собрать ему интернет-магазин целиком: айдентику, витрину, путь покупки, личный кабинет и дизайн-систему, на которой всё это держится.',
-  tri:[['Продукт', 'Интернет-магазин винила: каталог, лимитированные дропы и самовывоз с Рубинштейна.'], ['Для кого', 'Коллекционеры, которые охотятся за конкретным изданием, и те, кто только собирает первую полку.'], ['Проблема', 'Обычный магазин показывает пластинку как товар: обложка и цена. Коллекционеру важно другое: пресс, год, состояние конверта и звук. Без этого дорогую пластинку онлайн не купят.']],
-  aud:'Перед дизайном я разобрала, что важно человеку, который покупает пластинку онлайн, и что его останавливает на полпути.',
-  find:[['Хочется услышать', 'Покупатель хочет понять звук и состояние до покупки, а не после.'], ['Лимитки уходят быстро', 'Тираж в 200 копий может разойтись за сутки. О дропе нужно знать заранее и не терять время на кассе.'], ['Фильтры коллекционера', 'Ищут не просто «рок», а по году, формату и состоянию: Mint, VG+.'], ['Доверие', 'Дорогую пластинку покупают, когда понятно, кто её проверил и что будет при браке.']],
-  idea:'Первый экран отсылает к печатным обложкам пластинок. На тёплом оранжевом фоне стоят крупная антиква и чёрный винил, а каталог открывается прямо с первого экрана.',
-  dsc:[['Айдентика', 'Линейный знак соединяет канавку пластинки и тонарм. Он читается и отдельно, и рядом с надписью «ДЕКА».'], ['Цвет', 'Тёмная основа, коралловый акцент для действий и свой цвет у каждого жанра, чтобы ориентироваться в каталоге по точке.'], ['Компоненты', 'Карточка товара, кнопки, чипсы, бейджи и поля собраны в библиотеку. Все 21 экран собраны из одних и тех же деталей.']],
-  feat:[['d_player', 'Пластинку можно послушать', 'Отрывок трека включается прямо в карточке. Это закрывает главный вопрос перед покупкой: а как она звучит.'],
-   ['d_drop', 'Дроп с таймером', 'Следующий дроп виден заранее: таймер, тираж, цена и лимит в одни руки. Напоминание приходит письмом за час до старта.'],
-   ['d_filters', 'Фильтры как у коллекционера', 'Год, формат и состояние по шкале Goldmine вынесены в фильтры. Бейджи «лимит», «б/у VG+», «с автографом» видно прямо на обложке.'],
-   ['d_cart', 'Корзина подсказывает', 'Полоса показывает, сколько осталось до бесплатной доставки, а итог и промокод всегда под рукой справа.'],
-   ['d_track', 'Где мой заказ', 'В кабинете видно, на каком этапе пластинка. Отдельный шаг «собран и прослушан» напоминает, что её проверили перед отправкой.'],
-   ['d_search', 'Быстрый поиск', 'Совпадения подсвечиваются, рядом недавние запросы и сразу цена, чтобы не открывать каждую пластинку.']],
-  emptyT:'Ни один экран не заканчивается тупиком: вместо пустоты предлагаю похожие пластинки, дропы или каталог, а 404 шутит в тон бренда.',
-  res:'Получился магазин, где путь от главной до оплаты занимает несколько шагов, а коллекционер видит всё важное ещё до покупки. И дизайн-система, на которой его можно спокойно растить дальше.',
-  met:[['21', 'экран'], ['4', 'сценария: витрина, покупка, кабинет, инфо'], ['1', 'дизайн-система на всё']],
-  keys:['Дала пластинке звучать прямо в карточке товара.', 'Вынесла год, формат и состояние в фильтры и бейджи, как привыкли коллекционеры.', 'Сделала дропы отдельным разделом с таймером и напоминанием.', 'Довела каждый пустой экран до следующего действия.']},
- en:{ch:['Task', 'Research', 'Concept', 'Solution', 'Result'], ds:'Design system', keysH:'Key decisions', empty:'Empty states',
-  task:'DEKA is a shop of rare and limited vinyl in Saint Petersburg. The task was to build the whole online store: identity, storefront, checkout flow, account and the design system behind it all.',
-  tri:[['Product', 'An online vinyl store: catalogue, limited drops and pickup on Rubinsteina street.'], ['Audience', 'Collectors hunting for a specific pressing, and people building their very first shelf.'], ['Problem', 'A regular shop shows a record as a product: cover and price. A collector needs more: pressing, year, sleeve condition and sound. Without that nobody buys an expensive record online.']],
-  aud:'Before designing I worked out what matters to someone buying a record online, and what stops them halfway.',
-  find:[['They want to hear it', 'Buyers want to know the sound and condition before paying, not after.'], ['Limited runs sell fast', 'A run of 200 copies can be gone in a day. People need to know about a drop early and not lose time at checkout.'], ['Collector filters', 'They search by year, format and grade, Mint or VG+, not just by genre.'], ['Trust', 'People buy an expensive record when it is clear who checked it and what happens if it is faulty.']],
-  idea:'The storefront takes its cues from printed record sleeves. Large serif type and a black record sit on warm orange, with a direct route to the catalogue.',
-  dsc:[['Identity', 'The line mark combines a record groove and a tonearm, and pairs with the ДЕКА wordmark.'], ['Colour', 'A dark base, coral for actions and a colour per genre, so you can find your way in the catalogue by a dot.'], ['Components', 'Product card, buttons, chips, badges and fields are one library. All 21 screens are built from the same parts.']],
-  feat:[['d_player', 'You can listen first', 'A track preview plays right on the product page. It answers the main question before buying: how does it sound.'],
-   ['d_drop', 'Drops with a timer', 'The next drop is visible in advance: timer, run size, price and a one-per-person limit. A reminder email arrives an hour before.'],
-   ['d_filters', 'Collector filters', 'Year, format and Goldmine grade are filters. Badges like limited, used VG+ and signed sit right on the cover.'],
-   ['d_cart', 'A helpful cart', 'A bar shows how much is left until free delivery, and the total and promo code are always on the right.'],
-   ['d_track', 'Where is my order', 'The account shows the order stage. A separate "packed and listened to" step reminds that each record was checked.'],
-   ['d_search', 'Fast search', 'Matches are highlighted, recent queries sit nearby and prices show right away.']],
-  emptyT:'No screen is a dead end: instead of emptiness I offer similar records, drops or the catalogue, and the 404 jokes in the brand voice.',
-  res:'The result is a shop where the path from home to payment takes a few steps and a collector sees everything important before buying. Plus a design system that lets it grow calmly.',
-  met:[['21', 'screens'], ['4', 'flows: storefront, purchase, account, info'], ['1', 'design system for everything']],
-  keys:['Let the record play right on the product page.', 'Put year, format and grade into filters and badges, the way collectors are used to.', 'Gave drops their own section with a timer and a reminder.', 'Led every empty screen to a next step.']}};
+  ru:{
+    chapters:['Задача','Визуальный стиль','Путь покупки','Самые важные решения'],
+    task:'Сделала интернет-магазин редкого винила для коллекционеров и тех, кто покупает первую пластинку.',
+    style:'Чёрный винил, крупные буквы и коралловые акценты отсылают к печатным обложкам. В логотипе использовала фрагмент пластинки с дорожками.',
+    flow:'В каталоге можно сузить выбор по жанру, формату и состоянию. В карточке собраны сведения об издании и отрывок трека. У лимитированных релизов есть отдельный раздел, а в корзине видны состав заказа и итоговая цена.',
+    cover:'Главная страница ДЕКИ', screens:['Каталог пластинок','Карточка пластинки','Дропы','Корзина'],
+    brandAlt:'Знак ДЕКИ — фрагмент пластинки', logoTitle:'Логотип', paletteTitle:'Палитра', typeTitle:'Шрифт',
+    colours:['Угольный фон','Тёмная подложка','Молочный текст','Коралловый акцент'],
+    typeWeights:['Заголовки','Текст и навигация'], sample:'Аа',
+    keys:["Каталог помогает искать конкретное издание. Формат и состояние вынесла в фильтры, чтобы покупатель мог сразу сузить список.","В карточке собрала сведения об издании и фрагмент записи. Покупатель может проверить, ту ли версию он нашёл, и послушать её перед покупкой.","В корзине показала состав заказа и итоговую стоимость. Покупатель может сверить выбранные пластинки и сумму перед оформлением."]
+  },
+  en:{
+    chapters:['Task','Visual style','Shopping flow','Key decisions'],
+    task:'I designed an online shop for rare vinyl, for collectors and people buying their first record.',
+    style:'Black vinyl, large lettering and coral accents draw on printed record sleeves. The logo shows a section of a record and its grooves.',
+    flow:'The catalogue can be narrowed by genre, format and condition. The record page shows edition details and a track preview. Limited releases have their own section, and the cart shows the order contents and total.',
+    cover:'DEKA homepage', screens:['Record catalogue','Record details','Drops','Cart'],
+    brandAlt:'DEKA mark showing a section of a record', logoTitle:'Logo', paletteTitle:'Palette', typeTitle:'Typeface',
+    colours:['Charcoal background','Dark surface','Cream text','Coral accent'],
+    typeWeights:['Headings','Body text and navigation'], sample:'Aa',
+    keys:["The catalogue helps buyers find a specific edition. Format and condition filters let them narrow the list early.","I put edition details and a sample on the record page. Buyers can check they found the right version and listen before buying.","The cart shows the selected records and the total so buyers can review both before checkout."]
+  }
+};
 
+function shortCaseSection(chapters, index, body) {
+  return `<section class="ch" id="ch${index}"><h2 class="mono chn">${chapters[index]}</h2><div class="chb">${body}</div></section>`;
+}
+function shortCaseImage(src, alt, size, lazy = true) {
+  return `<img src="${src}" width="${size[0]}" height="${size[1]}" alt="${alt}" decoding="async"${lazy ? ' loading="lazy"' : ''}>`;
+}
+function shortCaseFigure(src, title, size) {
+  return `<figure>${shortCaseImage(src,title,size)}<figcaption>${title}</figcaption></figure>`;
+}
+function shortCaseDecisions(keys) {
+  return `<ol class="keys">${keys.map(key => `<li>${key}</li>`).join('')}</ol>`;
+}
+function shortCasePalette(prefix, colours, labels) {
+  return colours.map(([name,hex],i) =>
+    `<li><i aria-hidden="true" style="--swatch:var(--${prefix}-${name})"></i><b>${labels[i]}</b><code>${hex}</code></li>`).join('');
+}
+function renderTidevault(c) {
+  const b = c.brief, base = W + 'cases/tidevault/';
+  const section = (i, body) => shortCaseSection(b.chapters,i,body);
+  const figures = b.shots.map(([file,title]) => shortCaseFigure(base+file+'.jpg',title,[1440,840])).join('');
+  const swatches = shortCasePalette('tide', [['deep','#123B48'],['teal','#477B83'],['foam','#EAF0EA'],['lime','#CDECA8']], b.colours);
+  return `<div class="cover2 short-case-cover">${shortCaseImage(c.cover,c.t,[1440,944],false)}</div>
+  ${section(0,`<p class="big">${b.task}</p>`)}
+  ${section(1,`<p class="big">${b.flow}</p><div class="short-case-grid">${figures}</div>`)}
+  ${section(2,`<div class="tide-case-brand"><p class="big">${b.brand}</p><div class="case-brand-panel"><div class="case-brand-logo">${shortCaseImage(base+'tide-shell.svg','',[100,79])}${shortCaseImage(base+'tide-wordmark.svg','Tidevault',[188,24])}</div><ul class="case-palette">${swatches}</ul></div><p class="big short-case-type">${b.type}</p></div>`)}
+  ${section(3,shortCaseDecisions(b.keys))}`;
+}
 function renderDeka() {
-  const T2 = DKT[lang] || DKT.ru;
-  const en = lang === 'en';
-  const base = W + 'cases/vinyl/';
-  const section = (i, body) => `<section class="ch" id="ch${i}"><h2 class="mono chn">${T2.ch[i]}</h2><div class="chb">${body}</div></section>`;
-  const screenImage = (id, name, height, lazy = true) => `<img src="${base}${id}.svg" width="1440" height="${height}" alt="${name}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
-  const figures = dekaCaseImages.map(({id,title,en:english,height}) => {
-    const label = en ? english : title;
-    return `<figure>${screenImage(id,label,height)}<figcaption>${label}</figcaption></figure>`;
-  }).join('');
-  const feat = T2.feat.map(([id,title,copy]) => `<div class="dkf"><img src="${base}${id}.webp" alt="${title}" loading="lazy"><div><h3>${title}</h3><p>${copy}</p></div></div>`).join('');
-  return `<div class="cover2 deka-case-cover">${screenImage('home',en?'DEKA homepage':'Первый экран ДЕКИ',922,false)}</div>
-    ${section(0, `<p class="big">${T2.task}</p><div class="tri">${T2.tri.map(x=>`<div class="cardc"><span class="mono">${x[0]}</span><p>${x[1]}</p></div>`).join('')}</div>`)}
-    ${section(1, `<p class="big">${T2.aud}</p><div class="quad">${T2.find.map(x=>`<div class="cardc"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>`)}
-    ${section(2, `<p class="big">${T2.idea}</p><div class="tri">${T2.dsc.map(x=>`<div class="cardc"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>
-      <details class="deka-case-screens"><summary>${T2.ds}</summary>${screenImage('identity',T2.ds,3120)}</details>`)}
-    ${section(3, `<div class="dkfs">${feat}</div><figure class="deka-case-collection">${screenImage('collections',en?'Record selections':'Подборки пластинок',668)}</figure>
-      <details class="deka-case-screens"><summary>${en?'All screens':'Все экраны'}</summary><div class="deka-case-grid">${figures}</div></details>`)}
-    ${section(4, `<p class="big">${T2.res}</p><div class="sys" style="--c:3">${T2.met.map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}</div>`)}`;
+  const b = DKT[lang], base = W + 'cases/vinyl/';
+  const section = (i, body) => shortCaseSection(b.chapters,i,body);
+  const swatches = shortCasePalette('deka', [['charcoal','#141414'],['panel','#201D1B'],['cream','#F0ECE4'],['coral','#F55336']], b.colours);
+  const weights = b.typeWeights.map(label => `<div><b aria-hidden="true">${b.sample}</b><span>${label}</span></div>`).join('');
+  const screens = [['catalog',2621],['product',2758],['drops',2803],['cart',2022]].map(([file,height],i) => shortCaseFigure(base+file+'.svg',b.screens[i],[1440,height])).join('');
+  return `<div class="cover2 short-case-cover">${shortCaseImage(base+'home.svg',b.cover,[1440,922],false)}</div>
+  ${section(0,`<p class="big">${b.task}</p>`)}
+  ${section(1,`<div class="deka-brand"><p class="big">${b.style}</p><div class="case-brand-panel"><section class="deka-brand-card"><h3>${b.logoTitle}</h3><div class="case-brand-logo">${shortCaseImage(base+'record-mark.svg',b.brandAlt,[120,102])}<b>ДЕКА</b></div></section><section class="deka-brand-card"><h3>${b.paletteTitle}</h3><ul class="case-palette">${swatches}</ul></section><section class="deka-brand-card"><h3>${b.typeTitle}</h3><div class="deka-type"><p class="deka-type-name">Golos Text</p>${weights}</div></section></div></div>`)}
+  ${section(2,`<p class="big">${b.flow}</p><div class="short-case-grid is-store">${screens}</div>`)}
+  ${section(3,shortCaseDecisions(b.keys))}`;
 }
 /* ---------------- boot ---------------- */
 function boot() {
